@@ -102,7 +102,7 @@ export default function Home() {
 
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 lg:p-8 relative overflow-hidden">
+    <div className="flex-grow flex flex-col items-center justify-center p-4 sm:p-6 lg:p-8 relative overflow-hidden">
       <div className="absolute inset-0 bg-background/90 backdrop-blur-sm z-0"></div>
        {drawingState === 'finished' && (
         <>
@@ -114,10 +114,10 @@ export default function Home() {
         <header className="text-center space-y-4">
           <div className="flex justify-center">
             <Image
-              src="https://picsum.photos/100"
+              src="/logo-muni.png"
               alt="Logo Personalizado"
-              width={100}
-              height={100}
+              width={250}
+              height={250}
               className="rounded-full"
               data-ai-hint="logo"
             />
