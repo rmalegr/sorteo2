@@ -1,0 +1,35 @@
+"use client";
+import type { Participant } from '@/lib/types';
+import { useState, useEffect, useRef } from 'react';
+
+export function DrawingAnimation({ participants }: { participants: Participant[] }) {
+    const [displayName, setDisplayName] = useState('');
+    const frameId = useRef<number>(0);
+    const lastUpdateTime = useRef(0);
+
+    useEffect(() => {
+        const updateInterval = 75; // ms
+
+        const animate = (timestamp: number) => {
+            if (timestamp - lastUpdateTime.current > updateInterval) {
+                const randomParticipant = participants[Math.floor(Math.random() * participants.length)];
+                setDisplayName(`${randomParticipant.name} ${randomParticipant.lastName}`);
+                lastUpdateTime.current = timestamp;
+            }
+            frameId.current = requestAnimationFrame(animate);
+        };
+
+        frameId.current = requestAnimationFrame(animate);
+
+        return () => cancelAnimationFrame(frameId.current);
+    }, [participants]);
+
+    return (
+        <div className="flex flex-col items-center justify-center h-64 p-8 bg-card/50 rounded-lg shadow-inner">
+            <p className="text-2xl text-primary font-semibold animate-pulse">Selecting a Winner...</p>
+            <div className="mt-4 text-4xl md:text-6xl font-bold text-accent h-20 flex items-center justify-center w-full overflow-hidden">
+                <span className="transition-all duration-100 ease-in-out">{displayName}</span>
+            </div>
+        </div>
+    );
+}

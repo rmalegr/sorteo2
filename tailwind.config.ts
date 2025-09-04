@@ -10,8 +10,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['Inter', 'sans-serif'],
-        headline: ['Inter', 'sans-serif'],
+        body: ['PT Sans', 'sans-serif'],
+        headline: ['PT Sans', 'sans-serif'],
         code: ['monospace'],
       },
       colors: {
@@ -88,10 +88,26 @@ export default {
             height: '0',
           },
         },
+        'fall': {
+          '0%': { transform: 'translateY(-10vh) rotateZ(0deg)', opacity: '1' },
+          '100%': { transform: 'translateY(110vh) rotateZ(720deg)', opacity: '0' },
+        },
+        'firework': {
+          '0%': { transform: 'scale(0.1)', opacity: '1' },
+          '70%': { opacity: '1' },
+          '100%': { transform: 'scale(1.2)', opacity: '0' },
+        },
+        'winner-card-in': {
+          '0%': { transform: 'scale(0.5) translateY(100vh)', opacity: '0' },
+          '100%': { transform: 'scale(1) translateY(0)', opacity: '1' },
+        }
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
+        'fall': 'fall linear forwards',
+        'firework': 'firework 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards',
+        'winner-card-in': 'winner-card-in 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards'
       },
     },
   },
