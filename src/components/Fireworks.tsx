@@ -32,7 +32,7 @@ export function Fireworks() {
   }, []);
 
   return (
-    <div className="absolute inset-0 w-full h-full pointer-events-none overflow-hidden z-40">
+    <div className="absolute inset-0 w-full h-full pointer-events-none overflow-hidden z-50">
       {fireworks.map((fw) => (
         <div
           key={fw.id}
