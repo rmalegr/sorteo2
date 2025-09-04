@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { WinnerDisplay } from "@/components/WinnerDisplay";
 import { DrawingAnimation } from "@/components/DrawingAnimation";
@@ -64,11 +65,6 @@ export default function Home() {
         }
 
         setParticipants(parsedParticipants);
-        toast({
-          title: "Success!",
-          description: `${parsedParticipants.length} participants loaded.`,
-          className: "bg-primary text-primary-foreground"
-        })
       } catch(error: any) {
         toast({
             variant: "destructive",
@@ -113,7 +109,17 @@ export default function Home() {
     <div className="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 lg:p-8 relative overflow-hidden">
       <div className="absolute inset-0 bg-background/90 backdrop-blur-sm z-0"></div>
       <main className="w-full max-w-2xl mx-auto z-10 space-y-8">
-        <header className="text-center space-y-2">
+        <header className="text-center space-y-4">
+          <div className="flex justify-center">
+            <Image
+              src="https://picsum.photos/100"
+              alt="Custom Logo"
+              width={100}
+              height={100}
+              className="rounded-full"
+              data-ai-hint="logo"
+            />
+          </div>
           <h1 className="text-5xl md:text-6xl font-bold tracking-tight text-primary font-headline flex items-center justify-center gap-4">
             <Gift className="w-12 h-12 text-accent" />
             Lucky Draw Bonanza
