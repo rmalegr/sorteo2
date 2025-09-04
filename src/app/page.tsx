@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { DrawingAnimation } from "@/components/DrawingAnimation";
 import { PartyPopper, Gift, Trophy } from "lucide-react";
@@ -24,6 +24,7 @@ export default function Home() {
   const [drawingState, setDrawingState] = useState<"idle" | "drawing" | "finished">("idle");
   
   const { toast } = useToast();
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
     const fetchParticipants = async () => {
@@ -96,6 +97,7 @@ export default function Home() {
       // Exclude winner from future draws if needed, for now we just show them.
       setWinner(winner);
       setDrawingState("finished");
+      audioRef.current?.play();
     }, 4000); // Suspenseful drawing animation for 4 seconds
   };
 
@@ -109,6 +111,7 @@ export default function Home() {
           <Fireworks />
         </>
       )}
+      <audio ref={audioRef} src="https://actions.google.com/sounds/v1/human_voices/celebration_and_praise.ogg" className="hidden" />
       <main className="w-full max-w-2xl mx-auto z-10 space-y-8">
         <header className="text-center space-y-4">
           <h1 className="text-5xl md:text-6xl font-bold tracking-tight text-primary font-headline flex items-center justify-center gap-4">
