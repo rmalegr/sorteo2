@@ -26,7 +26,7 @@ export function DrawingAnimation({ participants }: { participants: Participant[]
 
     return (
         <div className="flex flex-col items-center justify-center h-64 p-8 bg-card/50 rounded-lg shadow-inner">
-            <p className="text-2xl text-primary font-semibold animate-pulse">Selecting a Winner...</p>
+            <p className="text-2xl text-primary font-semibold animate-pulse">Seleccionando un Ganador...</p>
             <div className="mt-4 text-4xl md:text-6xl font-bold text-accent h-20 flex items-center justify-center w-full overflow-hidden">
                 <span className="transition-all duration-100 ease-in-out">{displayName}</span>
             </div>

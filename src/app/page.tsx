@@ -32,7 +32,7 @@ export default function Home() {
         const response = await fetch('/participants.csv');
         const text = await response.text();
         const lines = text.split('\n').filter(line => line.trim() !== '');
-        if (lines.length < 2) throw new Error("CSV file must have a header and at least one participant.");
+        if (lines.length < 2) throw new Error("El archivo CSV debe tener un encabezado y al menos un participante.");
         
         const headerLine = lines.shift()?.trim().toLowerCase();
         const headers = headerLine?.split(',').map(h => h.trim().replace(/"/g, '')) ?? [];
@@ -43,7 +43,7 @@ export default function Home() {
         requiredHeaders.forEach(reqHeader => {
             const index = headers.findIndex(h => h.replace(/\s/g, '') === reqHeader);
             if (index === -1) {
-                throw new Error(`Missing required header: ${reqHeader.charAt(0).toUpperCase() + reqHeader.slice(1)}`);
+                throw new Error(`Falta el encabezado requerido: ${reqHeader.charAt(0).toUpperCase() + reqHeader.slice(1)}`);
             }
             headerMap[reqHeader] = index;
         });
@@ -51,7 +51,7 @@ export default function Home() {
         const parsedParticipants: Participant[] = lines.map((line, i) => {
             const values = line.split(',');
             if (values.length < headers.length) {
-              console.warn(`Skipping malformed line ${i + 2}: ${line}`);
+              console.warn(`Omitiendo línea mal formada ${i + 2}: ${line}`);
               return null;
             }
             return {
@@ -63,15 +63,15 @@ export default function Home() {
         }).filter((p): p is Participant => p !== null);
         
         if (parsedParticipants.length === 0) {
-           throw new Error("No valid participant data found in the file.");
+           throw new Error("No se encontraron datos de participantes válidos en el archivo.");
         }
 
         setParticipants(parsedParticipants);
       } catch(error: any) {
         toast({
             variant: "destructive",
-            title: "CSV Loading Error",
-            description: error.message || "An unknown error occurred while loading participants.",
+            title: "Error al Cargar CSV",
+            description: error.message || "Ocurrió un error desconocido al cargar los participantes.",
         });
         setParticipants([]);
       }
@@ -85,8 +85,8 @@ export default function Home() {
     if (participants.length < 2) {
       toast({
         variant: "destructive",
-        title: "Not enough participants",
-        description: "Please import at least 2 participants to start the draw.",
+        title: "No hay suficientes participantes",
+        description: "Importa al menos 2 participantes para comenzar el sorteo.",
       });
       return;
     }
@@ -115,7 +115,7 @@ export default function Home() {
           <div className="flex justify-center">
             <Image
               src="https://picsum.photos/100"
-              alt="Custom Logo"
+              alt="Logo Personalizado"
               width={100}
               height={100}
               className="rounded-full"
@@ -124,10 +124,10 @@ export default function Home() {
           </div>
           <h1 className="text-5xl md:text-6xl font-bold tracking-tight text-primary font-headline flex items-center justify-center gap-4">
             <Gift className="w-12 h-12 text-accent" />
-            Lucky Draw Bonanza
+            Sorteo de la Suerte
             <PartyPopper className="w-12 h-12 text-accent" />
           </h1>
-          <p className="text-lg text-muted-foreground">The ultimate raffle experience</p>
+          <p className="text-lg text-muted-foreground">La experiencia de rifa definitiva</p>
         </header>
         
         {drawingState === "drawing" ? (
@@ -137,8 +137,8 @@ export default function Home() {
                 <CardHeader className="pt-10">
                 <div className="flex justify-center items-center flex-col">
                     <Trophy className="w-24 h-24 text-accent drop-shadow-lg" />
-                    <CardTitle className="text-4xl font-bold mt-4 text-primary">Congratulations!</CardTitle>
-                    <p className="text-slate-400 mt-2 text-lg">We have a winner!</p>
+                    <CardTitle className="text-4xl font-bold mt-4 text-primary">¡Felicidades!</CardTitle>
+                    <p className="text-slate-400 mt-2 text-lg">¡Tenemos un ganador!</p>
                 </div>
                 </CardHeader>
                 <CardContent className="space-y-6 pb-10">
@@ -147,20 +147,20 @@ export default function Home() {
                             {winner.name} {winner.lastName}
                         </p>
                         <p className="text-xl text-slate-400 mt-2">
-                            ID: {winner.id} | Property: {winner.propertyNumber}
+                            ID: {winner.id} | Propiedad: {winner.propertyNumber}
                         </p>
                     </div>
                 </CardContent>
             </Card>
         ) : (
           <div className="space-y-8 text-center">
-             <p className="text-muted-foreground">{participants.length > 0 ? `${participants.length} participants ready for the draw!` : 'Loading participants...'}</p>
+             <p className="text-muted-foreground">{participants.length > 0 ? `${participants.length} participantes listos para el sorteo!` : 'Cargando participantes...'}</p>
             <Button
               onClick={handleStartDrawing}
               disabled={participants.length === 0}
               className="w-full text-2xl font-bold py-8 rounded-xl shadow-lg transition-transform transform hover:scale-105"
             >
-              Start Drawing!
+              ¡Comenzar Sorteo!
             </Button>
           </div>
         )}

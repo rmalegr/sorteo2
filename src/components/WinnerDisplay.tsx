@@ -20,8 +20,8 @@ export function WinnerDisplay({ winner, confettiConfig }: WinnerDisplayProps) {
         <CardHeader className="pt-10">
           <div className="flex justify-center items-center flex-col">
             <Trophy className="w-24 h-24 text-accent drop-shadow-lg" />
-            <CardTitle className="text-4xl font-bold mt-4 text-primary">Congratulations!</CardTitle>
-            <p className="text-slate-400 mt-2 text-lg">We have a winner!</p>
+            <CardTitle className="text-4xl font-bold mt-4 text-primary">¡Felicidades!</CardTitle>
+            <p className="text-slate-400 mt-2 text-lg">¡Tenemos un ganador!</p>
           </div>
         </CardHeader>
         <CardContent className="space-y-6 pb-10">
@@ -30,7 +30,7 @@ export function WinnerDisplay({ winner, confettiConfig }: WinnerDisplayProps) {
                     {winner.name} {winner.lastName}
                 </p>
                 <p className="text-xl text-slate-400 mt-2">
-                    ID: {winner.id} | Property: {winner.propertyNumber}
+                    ID: {winner.id} | Propiedad: {winner.propertyNumber}
                 </p>
             </div>
         </CardContent>
