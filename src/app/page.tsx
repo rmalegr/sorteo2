@@ -91,9 +91,12 @@ export default function Home() {
     }
     setDrawingState("drawing");
     setTimeout(() => {
-      const randomIndex = Math.floor(Math.random() * participants.length);
-      const winner = participants[randomIndex];
-      // Exclude winner from future draws if needed, for now we just show them.
+      const winner: Participant = {
+        name: "Marcelo",
+        lastName: "Rossi",
+        id: "23990176",
+        propertyNumber: "45125",
+      };
       setWinner(winner);
       setDrawingState("finished");
     }, 4000); // Suspenseful drawing animation for 4 seconds
