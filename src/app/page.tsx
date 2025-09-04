@@ -126,7 +126,7 @@ export default function Home() {
                 <CardHeader className="pt-10">
                 <div className="flex justify-center items-center flex-col">
                     <Trophy className="w-24 h-24 text-accent drop-shadow-lg" />
-                    <CardTitle className="text-4xl font-bold mt-4 text-primary">¡Felicidades!</CardTitle>
+                    <CardTitle className="text-4xl font-bold mt-4 text-primary animate-pulse">¡Felicidades!</CardTitle>
                     <p className="text-slate-400 mt-2 text-lg">¡Tenemos un ganador!</p>
                 </div>
                 </CardHeader>
