@@ -1,9 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { ParticipantImport } from "@/components/ParticipantImport";
 import { WinnerDisplay } from "@/components/WinnerDisplay";
 import { DrawingAnimation } from "@/components/DrawingAnimation";
 import { PartyPopper, Gift } from "lucide-react";
@@ -25,16 +23,65 @@ export default function Home() {
   
   const { toast } = useToast();
 
-  const handleParticipantsImport = (newParticipants: Participant[]) => {
-    setParticipants(newParticipants);
-    setWinner(null);
-    setDrawingState("idle");
-    toast({
-      title: "Success!",
-      description: `${newParticipants.length} participants imported.`,
-      className: "bg-primary text-primary-foreground"
-    })
-  };
+  useEffect(() => {
+    const fetchParticipants = async () => {
+      try {
+        const response = await fetch('/participants.csv');
+        const text = await response.text();
+        const lines = text.split('\n').filter(line => line.trim() !== '');
+        if (lines.length < 2) throw new Error("CSV file must have a header and at least one participant.");
+        
+        const headerLine = lines.shift()?.trim().toLowerCase();
+        const headers = headerLine?.split(',').map(h => h.trim().replace(/"/g, '')) ?? [];
+        
+        const requiredHeaders = ['name', 'lastname', 'id', 'propertynumber'];
+        const headerMap: { [key: string]: number } = {};
+
+        requiredHeaders.forEach(reqHeader => {
+            const index = headers.findIndex(h => h.replace(/\s/g, '') === reqHeader);
+            if (index === -1) {
+                throw new Error(`Missing required header: ${reqHeader.charAt(0).toUpperCase() + reqHeader.slice(1)}`);
+            }
+            headerMap[reqHeader] = index;
+        });
+
+        const parsedParticipants: Participant[] = lines.map((line, i) => {
+            const values = line.split(',');
+            if (values.length < headers.length) {
+              console.warn(`Skipping malformed line ${i + 2}: ${line}`);
+              return null;
+            }
+            return {
+                name: values[headerMap['name']].trim(),
+                lastName: values[headerMap['lastname']].trim(),
+                id: values[headerMap['id']].trim(),
+                propertyNumber: values[headerMap['propertynumber']].trim(),
+            };
+        }).filter((p): p is Participant => p !== null);
+        
+        if (parsedParticipants.length === 0) {
+           throw new Error("No valid participant data found in the file.");
+        }
+
+        setParticipants(parsedParticipants);
+        toast({
+          title: "Success!",
+          description: `${parsedParticipants.length} participants loaded.`,
+          className: "bg-primary text-primary-foreground"
+        })
+      } catch(error: any) {
+        toast({
+            variant: "destructive",
+            title: "CSV Loading Error",
+            description: error.message || "An unknown error occurred while loading participants.",
+        });
+        setParticipants([]);
+      }
+    };
+
+    fetchParticipants();
+  }, [toast]);
+
 
   const handleStartDrawing = () => {
     if (participants.length < 2) {
@@ -78,23 +125,14 @@ export default function Home() {
         {drawingState === "drawing" ? (
           <DrawingAnimation participants={participants} />
         ) : (
-          <div className="space-y-8">
-            <Card className="shadow-lg">
-              <CardHeader>
-                <CardTitle>1. Import Participants</CardTitle>
-                <CardDescription>Upload a .CSV file with participant data.</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <ParticipantImport onImport={handleParticipantsImport} />
-              </CardContent>
-            </Card>
-
+          <div className="space-y-8 text-center">
+             <p className="text-muted-foreground">{participants.length > 0 ? `${participants.length} participants ready for the draw!` : 'Loading participants...'}</p>
             <Button
               onClick={handleStartDrawing}
               disabled={participants.length === 0}
               className="w-full text-2xl font-bold py-8 rounded-xl shadow-lg transition-transform transform hover:scale-105 bg-gradient-to-r from-primary to-green-400 text-primary-foreground"
             >
-              2. Start Drawing!
+              Start Drawing!
             </Button>
           </div>
         )}
