@@ -47,7 +47,7 @@ export function Confetti({ config }: ConfettiProps) {
 
   return (
     <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-50">
-      {pieces.map(p => <div key={p.id} style={p.style} className="confetti-piece" />)}
+      {pieces.map(p => <div key={p.id} style={p.style} className="confetti-piece animate-fall" />)}
     </div>
   );
 }

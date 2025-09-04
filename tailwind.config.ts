@@ -105,7 +105,7 @@ export default {
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
-        'fall': 'fall linear forwards',
+        'fall': 'fall 5s linear forwards',
         'firework': 'firework 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards',
         'winner-card-in': 'winner-card-in 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards'
       },
