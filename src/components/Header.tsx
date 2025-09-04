@@ -17,8 +17,8 @@ export function Header() {
               <Image
                 src="/logo-muni.png"
                 alt="Logo"
-                width={40}
-                height={40}
+                width={100}
+                height={100}
                 className="h-10 w-auto rounded-full"
                 data-ai-hint="logo"
               />
