@@ -136,7 +136,7 @@ export default function Home() {
             <Button
               onClick={handleStartDrawing}
               disabled={participants.length === 0}
-              className="w-full text-2xl font-bold py-8 rounded-xl shadow-lg transition-transform transform hover:scale-105 bg-gradient-to-r from-primary to-green-400 text-primary-foreground"
+              className="w-full text-2xl font-bold py-8 rounded-xl shadow-lg transition-transform transform hover:scale-105"
             >
               Start Drawing!
             </Button>
