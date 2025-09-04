@@ -3,11 +3,13 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { WinnerDisplay } from "@/components/WinnerDisplay";
 import { DrawingAnimation } from "@/components/DrawingAnimation";
-import { PartyPopper, Gift } from "lucide-react";
+import { PartyPopper, Gift, Trophy } from "lucide-react";
 import type { Participant, ConfettiConfig } from "@/lib/types";
 import { useToast } from "@/hooks/use-toast";
+import { Confetti } from "@/components/Confetti";
+import { Fireworks } from "@/components/Fireworks";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const defaultConfettiConfig: ConfettiConfig = {
   colors: ["#7CFC00", "#FFD700", "#FF69B4", "#1E90FF"],
@@ -91,23 +93,23 @@ export default function Home() {
     setDrawingState("drawing");
     setTimeout(() => {
       const randomIndex = Math.floor(Math.random() * participants.length);
-      setWinner(participants[randomIndex]);
+      const winner = participants[randomIndex];
+      // Exclude winner from future draws if needed, for now we just show them.
+      setWinner(winner);
       setDrawingState("finished");
     }, 4000); // Suspenseful drawing animation for 4 seconds
   };
 
-  const handleDrawAgain = () => {
-    setWinner(null);
-    setDrawingState("idle");
-  };
-
-  if (drawingState === "finished" && winner) {
-    return <WinnerDisplay winner={winner} onDrawAgain={handleDrawAgain} confettiConfig={defaultConfettiConfig} />;
-  }
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 lg:p-8 relative overflow-hidden">
       <div className="absolute inset-0 bg-background/90 backdrop-blur-sm z-0"></div>
+       {drawingState === 'finished' && (
+        <>
+          <Confetti config={defaultConfettiConfig} />
+          <Fireworks />
+        </>
+      )}
       <main className="w-full max-w-2xl mx-auto z-10 space-y-8">
         <header className="text-center space-y-4">
           <div className="flex justify-center">
@@ -130,6 +132,26 @@ export default function Home() {
         
         {drawingState === "drawing" ? (
           <DrawingAnimation participants={participants} />
+        ) : drawingState === 'finished' && winner ? (
+            <Card className="max-w-2xl w-full text-center bg-slate-800/95 border-accent border-2 shadow-2xl animate-winner-card-in text-slate-100">
+                <CardHeader className="pt-10">
+                <div className="flex justify-center items-center flex-col">
+                    <Trophy className="w-24 h-24 text-accent drop-shadow-lg" />
+                    <CardTitle className="text-4xl font-bold mt-4 text-primary">Congratulations!</CardTitle>
+                    <p className="text-slate-400 mt-2 text-lg">We have a winner!</p>
+                </div>
+                </CardHeader>
+                <CardContent className="space-y-6 pb-10">
+                    <div className="p-6 bg-slate-700/50 rounded-lg">
+                        <p className="text-5xl md:text-7xl font-bold text-slate-50 tracking-tight">
+                            {winner.name} {winner.lastName}
+                        </p>
+                        <p className="text-xl text-slate-400 mt-2">
+                            ID: {winner.id} | Property: {winner.propertyNumber}
+                        </p>
+                    </div>
+                </CardContent>
+            </Card>
         ) : (
           <div className="space-y-8 text-center">
              <p className="text-muted-foreground">{participants.length > 0 ? `${participants.length} participants ready for the draw!` : 'Loading participants...'}</p>

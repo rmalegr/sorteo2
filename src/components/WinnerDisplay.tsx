@@ -1,7 +1,6 @@
 "use client";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { Confetti } from "@/components/Confetti";
 import { Fireworks } from "@/components/Fireworks";
 import type { Participant, ConfettiConfig } from "@/lib/types";
@@ -9,11 +8,10 @@ import { Trophy } from "lucide-react";
 
 interface WinnerDisplayProps {
   winner: Participant;
-  onDrawAgain: () => void;
   confettiConfig: ConfettiConfig | null;
 }
 
-export function WinnerDisplay({ winner, onDrawAgain, confettiConfig }: WinnerDisplayProps) {
+export function WinnerDisplay({ winner, confettiConfig }: WinnerDisplayProps) {
   return (
     <div className="fixed inset-0 bg-slate-900/80 backdrop-blur-md flex items-center justify-center z-50 p-4">
       <Confetti config={confettiConfig} />
@@ -35,9 +33,6 @@ export function WinnerDisplay({ winner, onDrawAgain, confettiConfig }: WinnerDis
                     ID: {winner.id} | Property: {winner.propertyNumber}
                 </p>
             </div>
-          <Button onClick={onDrawAgain} size="lg" className="text-lg font-semibold">
-            Draw Again
-          </Button>
         </CardContent>
       </Card>
     </div>
