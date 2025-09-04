@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { DrawingAnimation } from "@/components/DrawingAnimation";
 import { PartyPopper, Gift, Trophy } from "lucide-react";
@@ -112,16 +111,6 @@ export default function Home() {
       )}
       <main className="w-full max-w-2xl mx-auto z-10 space-y-8">
         <header className="text-center space-y-4">
-          <div className="flex justify-center">
-            <Image
-              src="/logo-muni.png"
-              alt="Logo Personalizado"
-              width={250}
-              height={250}
-              className="rounded-full"
-              data-ai-hint="logo"
-            />
-          </div>
           <h1 className="text-5xl md:text-6xl font-bold tracking-tight text-primary font-headline flex items-center justify-center gap-4">
             <Gift className="w-12 h-12 text-accent" />
             Sorteo de la Suerte
