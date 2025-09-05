@@ -100,6 +100,24 @@ export default {
         'winner-card-in': {
           '0%': { transform: 'scale(0.5) translateY(100vh)', opacity: '0' },
           '100%': { transform: 'scale(1) translateY(0)', opacity: '1' },
+        },
+        'led-border': {
+          '0%, 100%': {
+            borderColor: 'hsl(var(--primary))',
+            boxShadow: '0 0 5px hsl(var(--primary)), 0 0 10px hsl(var(--primary)), 0 0 20px hsl(var(--primary))',
+          },
+          '25%': {
+            borderColor: 'hsl(var(--accent))',
+            boxShadow: '0 0 5px hsl(var(--accent)), 0 0 10px hsl(var(--accent)), 0 0 20px hsl(var(--accent))',
+          },
+          '50%': {
+            borderColor: '#FFD700',
+            boxShadow: '0 0 5px #FFD700, 0 0 10px #FFD700, 0 0 20px #FFD700',
+          },
+          '75%': {
+            borderColor: '#1E90FF',
+            boxShadow: '0 0 5px #1E90FF, 0 0 10px #1E90FF, 0 0 20px #1E90FF',
+          },
         }
       },
       animation: {
@@ -107,7 +125,8 @@ export default {
         'accordion-up': 'accordion-up 0.2s ease-out',
         'fall': 'fall 5s linear forwards',
         'firework': 'firework 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards',
-        'winner-card-in': 'winner-card-in 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards'
+        'winner-card-in': 'winner-card-in 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards',
+        'led-border': 'led-border 2s linear infinite',
       },
     },
   },

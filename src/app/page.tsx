@@ -125,7 +125,7 @@ export default function Home() {
         {drawingState === "drawing" ? (
           <DrawingAnimation participants={participants} />
         ) : drawingState === 'finished' && winner ? (
-            <Card className="max-w-2xl w-full text-center bg-card border-accent border-2 shadow-2xl animate-winner-card-in text-card-foreground">
+            <Card className="max-w-2xl w-full text-center bg-card border-2 shadow-2xl animate-winner-card-in text-card-foreground animate-led-border">
                 <CardHeader className="pt-10">
                 <div className="flex justify-center items-center flex-col">
                     <Trophy className="w-24 h-24 text-accent drop-shadow-lg" />
