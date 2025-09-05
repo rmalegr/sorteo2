@@ -18,6 +18,10 @@ const defaultConfettiConfig: ConfettiConfig = {
   duration: 8,
 };
 
+/**
+ * Componente principal de la página de inicio que gestiona la lógica del sorteo.
+ * @returns {JSX.Element} El elemento JSX que representa la página principal.
+ */
 export default function Home() {
   const [participants, setParticipants] = useState<Participant[]>([]);
   const [winner, setWinner] = useState<Participant | null>(null);
@@ -25,7 +29,12 @@ export default function Home() {
   
   const { toast } = useToast();
 
+  // Efecto para cargar los participantes desde un archivo CSV al montar el componente.
   useEffect(() => {
+    /**
+     * Carga y procesa el archivo de participantes (participants.csv).
+     * Muestra errores si el archivo no se encuentra o tiene un formato incorrecto.
+     */
     const fetchParticipants = async () => {
       try {
         const response = await fetch('/participants.csv');
@@ -79,7 +88,10 @@ export default function Home() {
     fetchParticipants();
   }, [toast]);
 
-
+  /**
+   * Inicia el proceso de sorteo. Valida que haya suficientes participantes,
+   * actualiza el estado a "drawing" y, después de una animación, selecciona un ganador.
+   */
   const handleStartDrawing = () => {
     if (participants.length < 2) {
       toast({

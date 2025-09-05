@@ -11,6 +11,11 @@ interface WinnerDisplayProps {
   confettiConfig: ConfettiConfig | null;
 }
 
+/**
+ * Componente para mostrar la información del ganador con efectos de celebración.
+ * @param {WinnerDisplayProps} props - Las propiedades del componente.
+ * @returns {JSX.Element} El elemento JSX que muestra la tarjeta del ganador.
+ */
 export function WinnerDisplay({ winner, confettiConfig }: WinnerDisplayProps) {
   return (
     <div className="fixed inset-0 bg-slate-900/80 backdrop-blur-md flex items-center justify-center z-50 p-4">

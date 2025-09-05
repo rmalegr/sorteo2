@@ -14,9 +14,16 @@ interface ConfettiProps {
     config: ConfettiConfig | null;
 }
 
+/**
+ * Componente que muestra una animación de confeti.
+ * @param {object} props - Las propiedades del componente.
+ * @param {ConfettiConfig | null} props.config - La configuración para la animación de confeti.
+ * @returns {JSX.Element | null} El elemento JSX que renderiza el confeti o null si no hay piezas.
+ */
 export function Confetti({ config }: ConfettiProps) {
   const [pieces, setPieces] = useState<Piece[]>([]);
 
+  // Efecto que genera las piezas de confeti basado en la configuración proporcionada.
   useEffect(() => {
     if (!config) return;
 

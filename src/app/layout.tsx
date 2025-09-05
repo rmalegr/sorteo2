@@ -8,6 +8,12 @@ export const metadata: Metadata = {
   description: 'Una aplicación de sorteo festivo para rifas.',
 };
 
+/**
+ * RootLayout es el componente principal de diseño que envuelve toda la aplicación.
+ * @param {object} props - Las propiedades del componente.
+ * @param {React.ReactNode} props.children - Los componentes hijos que se renderizarán dentro del diseño.
+ * @returns {JSX.Element} El elemento JSX que representa el diseño raíz.
+ */
 export default function RootLayout({
   children,
 }: Readonly<{

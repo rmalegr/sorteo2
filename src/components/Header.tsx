@@ -5,6 +5,10 @@ import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 import Image from 'next/image';
 
+/**
+ * Componente de encabezado que incluye el logo, el título y un menú de navegación adaptable.
+ * @returns {JSX.Element} El elemento JSX que representa el encabezado.
+ */
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
 

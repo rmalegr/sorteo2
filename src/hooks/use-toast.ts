@@ -1,6 +1,6 @@
 "use client"
 
-// Inspired by react-hot-toast library
+// Inspirado en la librería react-hot-toast
 import * as React from "react"
 
 import type {
@@ -27,6 +27,10 @@ const actionTypes = {
 
 let count = 0
 
+/**
+ * Genera un ID único para cada toast.
+ * @returns {string} Un ID único como cadena.
+ */
 function genId() {
   count = (count + 1) % Number.MAX_SAFE_INTEGER
   return count.toString()
@@ -58,6 +62,10 @@ interface State {
 
 const toastTimeouts = new Map<string, ReturnType<typeof setTimeout>>()
 
+/**
+ * Agrega un toast a la cola de eliminación después de un retraso.
+ * @param {string} toastId - El ID del toast a eliminar.
+ */
 const addToRemoveQueue = (toastId: string) => {
   if (toastTimeouts.has(toastId)) {
     return
@@ -74,6 +82,12 @@ const addToRemoveQueue = (toastId: string) => {
   toastTimeouts.set(toastId, timeout)
 }
 
+/**
+ * Reductor para manejar el estado de los toasts.
+ * @param {State} state - El estado actual.
+ * @param {Action} action - La acción a realizar.
+ * @returns {State} El nuevo estado.
+ */
 export const reducer = (state: State, action: Action): State => {
   switch (action.type) {
     case "ADD_TOAST":
@@ -93,8 +107,8 @@ export const reducer = (state: State, action: Action): State => {
     case "DISMISS_TOAST": {
       const { toastId } = action
 
-      // ! Side effects ! - This could be extracted into a dismissToast() action,
-      // but I'll keep it here for simplicity
+      // ! Efectos secundarios ! - Esto podría extraerse en una acción dismissToast(),
+      // pero se mantiene aquí por simplicidad.
       if (toastId) {
         addToRemoveQueue(toastId)
       } else {
@@ -133,6 +147,10 @@ const listeners: Array<(state: State) => void> = []
 
 let memoryState: State = { toasts: [] }
 
+/**
+ * Despacha una acción para actualizar el estado de los toasts y notifica a los listeners.
+ * @param {Action} action - La acción a despachar.
+ */
 function dispatch(action: Action) {
   memoryState = reducer(memoryState, action)
   listeners.forEach((listener) => {
@@ -142,6 +160,11 @@ function dispatch(action: Action) {
 
 type Toast = Omit<ToasterToast, "id">
 
+/**
+ * Función para crear y mostrar un nuevo toast.
+ * @param {Toast} props - Las propiedades del toast.
+ * @returns {object} Un objeto con el ID del toast y funciones para actualizarlo o descartarlo.
+ */
 function toast({ ...props }: Toast) {
   const id = genId()
 
@@ -171,6 +194,10 @@ function toast({ ...props }: Toast) {
   }
 }
 
+/**
+ * Hook personalizado para acceder al estado de los toasts y a las funciones para manipularlos.
+ * @returns {object} El estado actual de los toasts y las funciones `toast` y `dismiss`.
+ */
 function useToast() {
   const [state, setState] = React.useState<State>(memoryState)
 

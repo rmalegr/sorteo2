@@ -2,6 +2,11 @@
 
 import { useEffect, useState } from 'react';
 
+/**
+ * Crea un objeto de fuegos artificiales con una posición y partículas aleatorias.
+ * @param {number} i - El índice para la clave única del fuego artificial.
+ * @returns {object} Un objeto que representa un fuego artificial con su estilo y partículas.
+ */
 const createFirework = (i: number) => ({
   id: i,
   style: {
@@ -23,9 +28,14 @@ const createFirework = (i: number) => ({
   }),
 });
 
+/**
+ * Componente que muestra una animación de fuegos artificiales.
+ * @returns {JSX.Element} El elemento JSX que renderiza los fuegos artificiales.
+ */
 export function Fireworks() {
   const [fireworks, setFireworks] = useState<ReturnType<typeof createFirework>[]>([]);
 
+  // Efecto que genera los fuegos artificiales al montar el componente.
   useEffect(() => {
     const fireworkData = Array.from({ length: 5 }).map((_, i) => createFirework(i));
     setFireworks(fireworkData);
